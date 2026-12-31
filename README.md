@@ -6,9 +6,15 @@ regex dependency, ~6x faster on emoji-heavy text and ~500x faster on pure ASCII.
 
 Source: https://github.com/Radexito/reverseme.git
 
-> Status: not published to PyPI yet (planned). Install from the built wheel or from source.
+PyPI: https://pypi.org/project/reverseme/
 
 ## Install
+
+```bash
+pip install reverseme        # or: uv add reverseme
+```
+
+From source:
 
 ```bash
 git clone https://github.com/Radexito/reverseme.git
