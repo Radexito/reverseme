@@ -17,7 +17,7 @@ uvx maturin build --release -o dist
 pip install dist/reverseme-*.whl
 ```
 
-One `abi3` wheel per platform works on CPython 3.9+ (tested 3.9–3.14 in CI; 3.11–3.15a locally).
+One `abi3` wheel per platform works on CPython 3.9+ (verified locally on 3.9–3.14; 3.11–3.15a)
 
 ## API
 
@@ -67,4 +67,3 @@ Same ~6x ratio on 3.12.13, 3.13.18, 3.14.10, 3.15.0a3 (mixed x200: rust 87–91 
 - `src/lib.rs` — PyO3 module (`reverse_graphemes`, `graphemes`, `__version__`)
 - `pyproject.toml` / `Cargo.toml` — maturin + crate metadata
 - `tests/test_correctness.py` — known cases + fuzz vs `regex` `\X`
-- `.github/workflows/ci.yml` — build wheel + sdist once, test on CPython 3.9–3.14
