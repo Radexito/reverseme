@@ -4,12 +4,17 @@ Fast Unicode grapheme-cluster (UAX #29) reversal for Python, written in Rust (Py
 Drop-in replacement for `"".join(reversed(regex.findall(r"\X", s)))` — same output, no
 regex dependency, ~6x faster on emoji-heavy text and ~500x faster on pure ASCII.
 
-Source: https://github.com/Radexito/reverseme.git · PyPI: `pip install reverseme`
+Source: https://github.com/Radexito/reverseme.git
+
+> Status: not published to PyPI yet (planned). Install from the built wheel or from source.
 
 ## Install
 
 ```bash
-pip install reverseme        # or: uv add reverseme
+git clone https://github.com/Radexito/reverseme.git
+cd reverseme
+uvx maturin build --release -o dist
+pip install dist/reverseme-*.whl
 ```
 
 One `abi3` wheel per platform works on CPython 3.9+ (tested 3.9–3.14 in CI; 3.11–3.15a locally).
@@ -62,5 +67,4 @@ Same ~6x ratio on 3.12.13, 3.13.18, 3.14.10, 3.15.0a3 (mixed x200: rust 87–91 
 - `src/lib.rs` — PyO3 module (`reverse_graphemes`, `graphemes`, `__version__`)
 - `pyproject.toml` / `Cargo.toml` — maturin + crate metadata
 - `tests/test_correctness.py` — known cases + fuzz vs `regex` `\X`
-- `.github/workflows/ci.yml` — build once, test on CPython 3.9–3.14
-- `.github/workflows/publish.yml` — tag `v*` / release -> Trusted Publishing to PyPI
+- `.github/workflows/ci.yml` — build wheel + sdist once, test on CPython 3.9–3.14
