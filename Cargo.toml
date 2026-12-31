@@ -1,0 +1,25 @@
+[package]
+name = "reverseme"
+version = "0.1.0"
+edition = "2024"
+description = "Fast Unicode grapheme-cluster reversal for Python (Rust/PyO3)"
+license = "MIT"
+repository = "https://github.com/Radexito/reverseme.git"
+homepage = "https://github.com/Radexito/reverseme"
+readme = "README.md"
+authors = ["Radosław Wysocki <4170533+Radexito@users.noreply.github.com>"]
+keywords = ["unicode", "grapheme", "emoji", "reverse", "uax29"]
+categories = ["text-processing"]
+
+[lib]
+name = "reverseme"
+path = "src/lib.rs"
+
+[dependencies]
+pyo3 = { version = "0.30.1", features = ["extension-module", "abi3-py39"] }
+unicode-segmentation = "1.14.0"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
