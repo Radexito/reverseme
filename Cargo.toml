@@ -1,8 +1,8 @@
 [package]
 name = "reverseme"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
-description = "Fast Unicode grapheme-cluster reversal for Python (Rust/PyO3)"
+description = "Safely reverse a string in Python without mangling emoji."
 license = "MIT"
 repository = "https://github.com/Radexito/reverseme.git"
 homepage = "https://github.com/Radexito/reverseme"
